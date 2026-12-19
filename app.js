@@ -320,6 +320,8 @@
   var cartEl = $('#cart'), cartScrim = $('#cartScrim');
   function openCart() {
     if (!cartEl) return;
+    var tt = $('#toast');
+    if (tt) { tt.classList.remove('on'); clearTimeout(toastT); }
     renderCart();
     cartEl.classList.add('open'); cartEl.setAttribute('aria-hidden', 'false');
     if (cartScrim) cartScrim.hidden = false;
