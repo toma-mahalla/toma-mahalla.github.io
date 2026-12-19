@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تومة — كشري على أصوله | فرع المحلة الكبرى</title>
-<meta name="description" content="تومة — كشري مصري على أصوله. منيو كامل من فرع المحلة الكبرى، توصيل واستلام، والطلب من 19397 أو من تطبيق تومة.">
+<title>تومة — كشري على أصوله | فروع المحلة الكبرى</title>
+<meta name="description" content="تومة — كشري مصري على أصوله. منيو كامل من فروع المحلة الكبرى، توصيل واستلام، والطلب من 19397 أو من تطبيق تومة.">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css">
@@ -34,7 +34,7 @@
 أصوله،</span><br>
       <span class="lime" data-en="and extra garlic.">وتومة زيادة.</span>
     </h1>
-    <p class="hero-sub" data-en="Tawagen, shawarma fattah and proper home-style koshary, from our Mahalla El‑Kubra branch. Order online or call 19397.">طواجن، فتة شاورما، وكشري بلدي بطعم البيت — من فرع المحلة الكبرى. اطلب أونلاين أو كلم 19397.</p>
+    <p class="hero-sub" data-en="Tawagen, shawarma fattah and proper home-style koshary, from our branches in Mahalla El‑Kubra. Order online or call 19397.">طواجن، فتة شاورما، وكشري بلدي بطعم البيت — من فروع المحلة الكبرى. اطلب أونلاين أو كلم 19397.</p>
     <div class="hero-cta">
       <button class="btn btn-orange" type="button" data-order>
         <span data-en="Order online">اطلب أونلاين</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -91,7 +91,7 @@
     <p class="eyebrow"><i></i><span data-en="Offers">العروض</span></p>
     <h2 class="h2" data-en="Today's offers">عروض النهارده</h2>
     <p class="sub" data-en="The saver menu: koshary plus something sweet or a Pepsi, for less than the usual price.">منيو التوفير — كشري + حاجة حلوة أو بيبسي، بسعر أقل من السعر العادي.</p>
-    <p class="chip-note"><b data-en="Mahalla El-Kubra branch">فرع المحلة الكبرى</b></p>
+    <p class="chip-note"><b id="offerBranch">فرع المحلة الكبرى</b></p>
     <div class="offer-list" id="offerList"></div>
   </div>
 </section>
@@ -100,9 +100,19 @@
 <section class="sec sec-menu" id="menu">
   <div class="wrap">
     <p class="eyebrow"><i></i><span data-en="Menu">المنيو</span></p>
-    <h2 class="h2" data-en="The full menu, from the Mahalla El-Kubra branch">المنيو كامل، من فرع المحلة الكبرى</h2>
+    <h2 class="h2" data-en="The full menu">المنيو كامل</h2>
     <p class="sub" data-en="Everything is made in the branch to the same recipe: koshary, tawagen, fresh off the stove, and homemade desserts.">كل حاجة بتتحضّر في الفرع على نفس الوصفة — كشري، طواجن، على النار، وحلو ببلدي.</p>
-    <p class="pill-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span data-en="Mahalla El-Kubra branch">فرع المحلة الكبرى</span></p>
+    <div class="branch-pick" id="branchPick" role="group" aria-label="اختار الفرع"><p class="pill-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span data-en="Mahalla El-Kubra branch">فرع المحلة الكبرى</span></p></div>
+    <div class="bsheet-scrim" id="bScrim" hidden></div>
+    <div class="bsheet" id="bSheet" role="dialog" aria-modal="true" aria-labelledby="bTitle" aria-hidden="true">
+      <div class="bsheet-head">
+        <h3 id="bTitle">اختار الفرع</h3>
+        <button type="button" class="bsheet-x" id="bSheetX" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="bsheet-search"><input id="bSearch" type="search" autocomplete="off" placeholder="اكتب اسم الفرع أو المدينة" aria-label="بحث"></div>
+      <div class="bsheet-cities" id="bCities"></div>
+      <div class="bsheet-list" id="bList"></div>
+    </div>
     <div class="chips" id="menuChips"></div>
     <article class="dish" id="dishPanel" aria-live="polite"></article>
     <div class="menu-panel" id="menuPanel"></div>
@@ -119,7 +129,7 @@
 
     <article class="d-card d-delivery">
       <h3 data-en="Delivery to your door">توصيل لحد باب البيت</h3>
-      <p class="d-from" data-en="From the Mahalla El‑Kubra branch, 71 El Bahr St">من فرع المحلة الكبرى — ٧١ شارع البحر</p>
+      <p class="d-from" id="delivFrom">من فرع المحلة الكبرى — ٧١ شارع البحر</p>
       <div class="d-stats">
         <div><span data-en="Delivery time">وقت التوصيل</span><b>45–30</b></div>
         <div><span data-en="Delivery fee">رسوم التوصيل</span><b>10</b></div>
@@ -134,7 +144,7 @@
 
     <article class="d-card d-pickup">
       <h3 data-en="Pickup from the branch">استلام من الفرع</h3>
-      <p class="d-from" data-en="From the Mahalla El‑Kubra branch, 71 El Bahr St">من فرع المحلة الكبرى — ٧١ شارع البحر</p>
+      <p class="d-from" id="pickupFrom">من فرع المحلة الكبرى — ٧١ شارع البحر</p>
       <div class="d-stats">
         <div><span data-en="Ready in">جاهز في</span><b>25–20</b></div>
         <div><span data-en="Pickup fee">رسوم الاستلام</span><b data-en="Free">مجاناً</b></div>
@@ -199,7 +209,7 @@
     <p class="eyebrow"><i></i><span data-en="Our story">حكايتنا</span></p>
     <h2 class="h2" data-en="Toma... and the garlic that makes it">تومة... والتومة اللي بتفرق</h2>
     <p class="body-p" data-en="Toma is named after what it is: the garlic that gives koshary its taste. We make Egyptian koshary the proper way: lentils, rice and pasta, chickpeas, sauce and chilli to your taste, and a fried onion topping that makes all the difference.">تومة اسم على مسمى: التومة هي التوم اللي بيدي الكشري طعمه. واحنا بنعمل كشري مصري على أصوله — عدس وأرز ومكرونة وحمص، صلصة وشطة على مزاجك، وتقلية بتعمل الفرق كله.</p>
-    <p class="body-p" data-en="From the Mahalla El-Kubra branch, and 14 branches across the Delta, Cairo and Assiut, with the same recipe and the same idea: simple Egyptian food, fast, at a price that stays fair.">من فرع المحلة الكبرى، و١٤ فرع في الدلتا والقاهرة وأسيوط، بنفس الوصفة ونفس الفكرة: أكل مصري بسيط، سريع، وسعره في المتناول.</p>
+    <p class="body-p" data-en="From Mahalla El-Kubra, and 14 branches across the Delta, Cairo and Assiut, with the same recipe and the same idea: simple Egyptian food, fast, at a price that stays fair.">من المحلة الكبرى، و١٤ فرع في الدلتا والقاهرة وأسيوط، بنفس الوصفة ونفس الفكرة: أكل مصري بسيط، سريع، وسعره في المتناول.</p>
     <div class="stat-row">
       <div class="stat"><b>14</b><span data-en="branches">فرع</span></div>
       <div class="stat"><b>9</b><span data-en="cities">مدن</span></div>
@@ -234,7 +244,7 @@
 <footer class="foot">
   <div class="wrap">
     <img class="foot-logo" src="assets/logo.png" alt="تومة">
-    <p class="foot-tag" data-en="Proper Egyptian koshary, from the Mahalla El‑Kubra branch, and 14 branches across the Delta, Cairo and Assiut.">كشري مصري على أصوله — من فرع المحلة الكبرى، و١٤ فرع في الدلتا والقاهرة وأسيوط.</p>
+    <p class="foot-tag" data-en="Proper Egyptian koshary, from Mahalla El‑Kubra, and 14 branches across the Delta, Cairo and Assiut.">كشري مصري على أصوله — من المحلة الكبرى، و١٤ فرع في الدلتا والقاهرة وأسيوط.</p>
     <p class="foot-hot-label" data-en="Hotline">الخط الساخن</p>
     <a class="foot-hot" href="tel:19397">19397</a>
 

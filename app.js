@@ -95,8 +95,8 @@
     branches: [
       { ar: 'المحلة الكبرى', en: 'Mahalla El-Kubra', slug: '/mahalla-el-kubra', c: { ar: '٢ فرع', en: '2 branches' }, on: true },
       { ar: 'طنطا', en: 'Tanta', slug: '/tanta', c: { ar: '٣ فروع', en: '3 branches' } },
-      { ar: 'المنصورة', en: 'Mansoura', slug: '/mansoura', c: { ar: '٢ فرع', en: '2 branches' } },
-      { ar: 'القاهرة', en: 'Cairo', slug: '/cairo', c: { ar: '٤ فروع', en: '4 branches' } },
+      { ar: 'المنصورة', en: 'Mansoura', slug: '/mansoura', c: { ar: 'فرع', en: '1 branch' } },
+      { ar: 'القاهرة', en: 'Cairo', slug: '/cairo', c: { ar: '٣ فروع', en: '3 branches' } },
       { ar: 'الزقازيق', en: 'Zagazig', slug: '/zagazig', c: { ar: 'فرع', en: '1 branch' } },
       { ar: 'بنها', en: 'Banha', slug: '/banha', c: { ar: 'فرع', en: '1 branch' } },
       { ar: 'قليوب', en: 'Qalyub', slug: '/qalyub', c: { ar: 'فرع', en: '1 branch' } },
@@ -119,6 +119,95 @@
   var WA_NUMBER = '20' + PHONE_LOCAL.replace(/^0/, ''); /* international, digits only */
   var CART_KEY = 'toma_cart_v1';
 
+  /* ---------- branches ----------
+     One flat list of branches, each carrying its city. The picker groups it by city at render
+     time: pick the city first, then the branch inside it, and its search box matches city
+     names too, so typing "المحلة" surfaces both Mahalla branches. Adding or renaming a branch
+     is one edit here.
+     While any entry still has placeholder: true the site keeps the old single-branch wording
+     and the picker stays hidden, so a deploy before the real list arrives can never show
+     placeholder names to a visitor. */
+  var BRANCHES = [
+    /* Mahalla El-Kubra */
+    { id: 'mh-abdelnem', city: { ar: 'المحلة الكبرى', en: 'Mahalla El-Kubra' },
+      name: { ar: 'ش عبد النعم سالم', en: 'Abd El-Ne\'m Salem St' },
+      addr: { ar: 'ش عبد النعم سالم، المحلة الكبرى', en: 'Abd El-Ne\'m Salem St, Mahalla El-Kubra' } },
+    { id: 'mh-bahr', city: { ar: 'المحلة الكبرى', en: 'Mahalla El-Kubra' },
+      name: { ar: '٧١ ش البحر', en: '71 El Bahr St' },
+      addr: { ar: '٧١ ش البحر، المحلة الكبرى', en: '71 El Bahr St, Mahalla El-Kubra' } },
+    /* Tanta */
+    { id: 'tn-bahr', city: { ar: 'طنطا', en: 'Tanta' },
+      name: { ar: 'ش البحر', en: 'El Bahr St' },
+      addr: { ar: 'ش البحر، طنطا', en: 'El Bahr St, Tanta' } },
+    { id: 'tn-mall', city: { ar: 'طنطا', en: 'Tanta' },
+      name: { ar: 'مول طنطا', en: 'Tanta Mall' },
+      addr: { ar: 'مول طنطا، طنطا', en: 'Tanta Mall, Tanta' } },
+    { id: 'tn-helw', city: { ar: 'طنطا', en: 'Tanta' },
+      name: { ar: '٢ ش الحلو', en: '2 El Helw St' },
+      addr: { ar: '٢ ش الحلو، طنطا', en: '2 El Helw St, Tanta' } },
+    /* Cairo */
+    { id: 'ca-nozha', city: { ar: 'القاهرة', en: 'Cairo' },
+      name: { ar: 'النزهة — ش جمال عبد الناصر', en: 'El Nozha, Gamal Abd El-Nasser St' },
+      addr: { ar: 'ش جمال عبد الناصر، النزهة، القاهرة', en: 'Gamal Abd El-Nasser St, El Nozha, Cairo' } },
+    { id: 'ca-tahrir', city: { ar: 'القاهرة', en: 'Cairo' },
+      name: { ar: 'وسط البلد — ميدان التوفيقية', en: 'Downtown, El Tahrir Sq' },
+      addr: { ar: 'ميدان التوفيقية، وسط البلد، القاهرة', en: 'El Tahrir Sq, Downtown, Cairo' } },
+    { id: 'ca-talaat', city: { ar: 'القاهرة', en: 'Cairo' },
+      name: { ar: 'وسط البلد — ش طلعت حرب', en: 'Downtown, Talaat Harb St' },
+      addr: { ar: 'ش طلعت حرب، وسط البلد، القاهرة', en: 'Talaat Harb St, Downtown, Cairo' } },
+    /* Mansoura */
+    { id: 'mn-mitkhamis', city: { ar: 'المنصورة', en: 'Mansoura' },
+      name: { ar: 'ميت خميس — ش الجمهورية', en: 'Mit Khamis, El Gomhoreya St' },
+      addr: { ar: 'ميت خميس، ش الجمهورية، المنصورة', en: 'Mit Khamis, El Gomhoreya St, Mansoura' } },
+    /* Assiut */
+    { id: 'as-assiut', city: { ar: 'أسيوط', en: 'Assiut' },
+      name: { ar: 'أسيوط', en: 'Assiut' },
+      addr: { ar: 'أسيوط', en: 'Assiut' } },
+    /* Qalyub */
+    { id: 'ql-komashfin', city: { ar: 'قليوب', en: 'Qalyub' },
+      name: { ar: 'كوم اشفين — ش الجمهورية', en: 'Kom Ashfin, El Gomhoreya St' },
+      addr: { ar: 'كوم اشفين، ش الجمهورية، قليوب', en: 'Kom Ashfin, El Gomhoreya St, Qalyub' } },
+    /* Banha */
+    { id: 'bn-zaghloul', city: { ar: 'بنها', en: 'Banha' },
+      name: { ar: 'ش سعد زغلول', en: 'Saad Zaghloul St' },
+      addr: { ar: 'ش سعد زغلول، بنها', en: 'Saad Zaghloul St, Banha' } },
+    /* Zagazig */
+    { id: 'zg-ismail', city: { ar: 'الزقازيق', en: 'Zagazig' },
+      name: { ar: 'ش الشهيد أحمد إسماعيل', en: 'El Shaheed Ahmed Ismail St' },
+      addr: { ar: 'ش الشهيد أحمد إسماعيل، الزقازيق', en: 'El Shaheed Ahmed Ismail St, Zagazig' } },
+    /* Samannoud */
+    { id: 'sm-saidi', city: { ar: 'سمنود', en: 'Samannoud' },
+      name: { ar: 'برج الصعيدي', en: 'El Saidi Tower' },
+      addr: { ar: 'سمنود، برج الصعيدي بجوار الحكمة، الغربية', en: 'Samannoud, El Saidi Tower next to El Hekma, Gharbia' } }
+  ];
+  var BRANCHES_READY = BRANCHES.every(function (b) { return !b.placeholder; });
+  var BRANCH_KEY = 'toma_branch_v1';
+  var branchId = 'mh-bahr';   /* 71 El Bahr St, the branch the page described before the picker */
+  var SINGLE_AR = 'فرع المحلة الكبرى', SINGLE_EN = 'Mahalla El-Kubra branch';
+  var SINGLE_ADDR = { ar: '٧١ شارع البحر', en: '71 El Bahr St' };
+  var bCity = '', bQuery = '';   /* picker state, this visit only */
+  function branch() {
+    for (var i = 0; i < BRANCHES.length; i++) if (BRANCHES[i].id === branchId) return BRANCHES[i];
+    return BRANCHES[0];
+  }
+  function branchName() { return BRANCHES_READY ? T(branch().name) : (lang === 'ar' ? SINGLE_AR : SINGLE_EN); }
+  function branchShort() { return BRANCHES_READY ? T(branch().name) + ' · ' + T(branch().city) : (lang === 'ar' ? SINGLE_AR : SINGLE_EN); }
+  function branchAddr() { return BRANCHES_READY ? T(branch().addr) : T(SINGLE_ADDR); }
+  function branchCityName() { return BRANCHES_READY ? T(branch().city) : (lang === 'ar' ? 'المحلة الكبرى' : 'Mahalla El-Kubra'); }
+  function branchCities() {
+    var out = [];
+    BRANCHES.forEach(function (b) {
+      if (!out.some(function (c) { return c.ar === b.city.ar; })) out.push(b.city);
+    });
+    return out;
+  }
+  function loadBranch() {
+    try { var v = localStorage.getItem(BRANCH_KEY); if (v && BRANCHES.some(function (b) { return b.id === v; })) branchId = v; } catch (e) {}
+  }
+  function saveBranch() { try { localStorage.setItem(BRANCH_KEY, branchId); } catch (e) {} }
+  var PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
   var lang = 'ar';
   var cat = 'koshary';
   var dish = 0;
@@ -127,6 +216,89 @@
   var T = function (o) { return o[lang]; };
 
   /* ---------- renderers ---------- */
+  function norm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\u0649/g, '\u064a')
+      .replace(/\u0640/g, '');
+  }
+
+  function renderBranch() {
+    var host = $('#branchPick');
+    if (host) {
+      if (!BRANCHES_READY) {
+        host.classList.remove('pick');
+        host.innerHTML = '<p class="pill-pin">' + PIN + '<span>' + (lang === 'ar' ? SINGLE_AR : SINGLE_EN) + '</span></p>';
+      } else {
+        host.classList.add('pick');
+        host.innerHTML = '<button type="button" class="bpill on" id="branchOpen" aria-haspopup="dialog" aria-expanded="false">' +
+          PIN + '<span>' + branchName() + '</span>' + CHEV + '</button>';
+      }
+    }
+    var ob = $('#offerBranch'); if (ob) ob.textContent = branchShort();
+    var df = $('#delivFrom'); if (df) df.textContent = (lang === 'ar' ? 'من ' : 'From ') + branchAddr();
+    var pf = $('#pickupFrom'); if (pf) pf.textContent = (lang === 'ar' ? 'من ' : 'From ') + branchAddr();
+    renderBranchSheet();
+  }
+
+  /* city first, then the branch inside it; the search box matches city names too */
+  function renderBranchSheet() {
+    if (!BRANCHES_READY) return;
+    var t = $('#bTitle');
+    if (t) t.textContent = lang === 'ar' ? 'اختار الفرع' : 'Choose a branch';
+    var inp = $('#bSearch');
+    if (inp) inp.placeholder = lang === 'ar' ? 'اكتب اسم الفرع أو المدينة' : 'Search a branch or a city';
+    var cities = $('#bCities');
+    if (cities) {
+      cities.innerHTML = '<button type="button" class="bcity' + (bCity ? '' : ' on') + '" data-bcity="">' +
+        (lang === 'ar' ? 'كل الفروع' : 'All branches') + '</button>' +
+        branchCities().map(function (c) {
+          var on = bCity === c.ar;
+          return '<button type="button" class="bcity' + (on ? ' on' : '') + '" data-bcity="' + c.ar + '">' + T(c) + '</button>';
+        }).join('');
+    }
+    var list = $('#bList'); if (!list) return;
+    var q = norm(bQuery.trim());
+    var rows = BRANCHES.filter(function (b) {
+      if (bCity && b.city.ar !== bCity) return false;
+      if (!q) return true;
+      return norm(b.name.ar + ' ' + b.name.en + ' ' + b.city.ar + ' ' + b.city.en + ' ' + b.addr.ar + ' ' + b.addr.en).indexOf(q) !== -1;
+    });
+    if (!rows.length) {
+      list.innerHTML = '<p class="bempty">' + (lang === 'ar' ? 'مفيش فرع بالاسم ده.' : 'No branch matches that.') + '</p>';
+      return;
+    }
+    list.innerHTML = rows.map(function (b) {
+      var on = b.id === branchId;
+      return '<button type="button" class="brow' + (on ? ' on' : '') + '" data-branch="' + b.id + '" aria-pressed="' + on + '">' +
+        '<span class="brow-main"><b>' + T(b.name) + '</b><i>' + T(b.city) + '</i></span>' +
+        '<span class="brow-addr">' + T(b.addr) + '</span>' +
+        (on ? '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') +
+        '</button>';
+    }).join('');
+  }
+
+  function openBranchSheet() {
+    var sh = $('#bSheet'), sc = $('#bScrim'), op = $('#branchOpen');
+    if (!sh || !BRANCHES_READY) return;
+    bQuery = ''; var inp = $('#bSearch'); if (inp) inp.value = '';
+    bCity = ''; renderBranchSheet();
+    sh.classList.add('open'); sh.setAttribute('aria-hidden', 'false');
+    if (sc) sc.hidden = false;
+    if (op) op.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    var i2 = $('#bSearch'); if (i2) setTimeout(function () { try { i2.focus(); } catch (e) {} }, 60);
+  }
+  function closeBranchSheet() {
+    var sh = $('#bSheet'), sc = $('#bScrim'), op = $('#branchOpen');
+    if (!sh) return;
+    sh.classList.remove('open'); sh.setAttribute('aria-hidden', 'true');
+    if (sc) sc.hidden = true;
+    if (op) op.setAttribute('aria-expanded', 'false');
+    if (!document.querySelector('.cart.open')) document.body.style.overflow = '';
+  }
+
   function renderOffers() {
     var host = $('#offerList'); if (!host) return;
     host.innerHTML = DATA.offers.map(function (o, i) {
@@ -261,7 +433,7 @@
 
   function waMessage() {
     var lines = cart.map(function (l) { return l.q + ' x ' + l.ar + ' - ' + (l.q * l.p) + ' ج.م'; });
-    return 'أوردر من موقع تومة — فرع المحلة الكبرى\n\n' +
+    return 'أوردر من موقع تومة — ' + (BRANCHES_READY ? branch().addr.ar : SINGLE_ADDR.ar) + '\n\n' +
       lines.join('\n') +
       '\n\nالإجمالي: ' + cartTotal() + ' ج.م\n\n' +
       'اكتب بياناتك قبل ما تبعت الرسالة:\nالاسم: \nرقم التواصل: \nالعنوان: ';
@@ -313,7 +485,7 @@
       '<a class="cart-checkout" id="cartCheckout" href="' + waHref() + '" target="_blank" rel="noopener">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 7.6c-.3 0-.7.1-.9.5-.3.4-.9 1-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.7 2.8 4.2 3.8 1.9.8 2.3.7 2.8.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.5-.3l-1.5-.7c-.2-.1-.4 0-.5.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.2-.5-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4z" fill="currentColor"/></svg>' +
         '<span>' + (lang === 'ar' ? 'اطلب' : 'Order') + '</span></a>' +
-      '<p class="cart-hint">' + (lang === 'ar' ? 'هيفتح واتساب برسالة فيها الأوردر كله جاهزة.' : 'Opens WhatsApp with the whole order written out.') + '</p>' +
+      '<p class="cart-hint">' + (lang === 'ar' ? 'هيتبعت لـ ' + branchAddr() + '. واتساب هيفتح برسالة فيها الأوردر كله جاهزة.' : 'Goes to ' + branchAddr() + '. WhatsApp opens with the whole order written out.') + '</p>' +
       '<button type="button" class="cart-alt" data-order-sheet>' + (lang === 'ar' ? 'أو اطلب من التطبيق أو على 19397' : 'Or order in the app / on 19397') + '</button>';
   }
 
@@ -362,7 +534,7 @@
     var top = $('#langTop'); if (top) top.textContent = lang === 'ar' ? 'EN' : 'AR';
     var dr = $('#langDrawer span');
     if (dr) { dr.textContent = lang === 'ar' ? 'English' : 'العربية'; }
-    renderOffers(); renderChips(); renderDish(); renderPanel(); renderBranches(); renderCities(); renderCart();
+    renderBranch(); renderOffers(); renderChips(); renderDish(); renderPanel(); renderBranches(); renderCities(); renderCart();
     if (confirmText) showConfirm(confirmText);
   }
 
@@ -396,7 +568,7 @@
   sheetScrim.addEventListener('click', closeSheet);
   $('#sheetX').addEventListener('click', closeSheet);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeSheet(); closeDrawer(); closeCart(); }
+    if (e.key === 'Escape') { closeSheet(); closeDrawer(); closeCart(); closeBranchSheet(); }
   });
 
   /* ---------- delivery / pickup ---------- */
@@ -408,16 +580,27 @@
     dBox.hidden = false;
     dBox.textContent = lang === 'ar'
       ? (mode === 'delivery'
-        ? 'تمام — توصيل من فرع المحلة الكبرى. الأوردر بيتأكد على 19397 أو من تطبيق تومة.'
-        : 'تمام — استلام من فرع المحلة الكبرى، ٧١ شارع البحر. الأوردر بيتأكد على 19397 أو من تطبيق تومة.')
+        ? 'تمام — توصيل من ' + branchAddr() + '. الأوردر بيتأكد على 19397 أو من تطبيق تومة.'
+        : 'تمام — استلام من ' + branchAddr() + '. الأوردر بيتأكد على 19397 أو من تطبيق تومة.')
       : (mode === 'delivery'
-        ? 'Got it. Delivery from the Mahalla El‑Kubra branch. Orders are confirmed on 19397 or in the TOMA app.'
-        : 'Got it. Pickup at the Mahalla El‑Kubra branch, 71 El Bahr St. Orders are confirmed on 19397 or in the TOMA app.');
+        ? 'Got it. Delivery from ' + branchAddr() + '. Orders are confirmed on 19397 or in the TOMA app.'
+        : 'Got it. Pickup at ' + branchAddr() + '. Orders are confirmed on 19397 or in the TOMA app.');
   }
 
   /* ---------- delegated clicks ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
+    if (t.closest('#branchOpen')) { e.preventDefault(); openBranchSheet(); return; }
+    if (t.closest('#bSheetX') || t.closest('#bScrim')) { closeBranchSheet(); return; }
+    var bc = t.closest('[data-bcity]');
+    if (bc) { bCity = bc.dataset.bcity; renderBranchSheet(); return; }
+    var bp = t.closest('[data-branch]');
+    if (bp) {
+      branchId = bp.dataset.branch; saveBranch();
+      closeBranchSheet(); renderBranch(); renderCart();
+      toast(lang === 'ar' ? 'الفرع اتغير ✓' : 'Branch updated ✓');
+      return;
+    }
     var add = t.closest('[data-add]');
     if (add) { e.preventDefault(); addToCart(add.dataset.add); return; }
     var inc = t.closest('[data-inc]');
@@ -454,6 +637,10 @@
   $('#langTop').addEventListener('click', function () { applyLang(lang === 'ar' ? 'en' : 'ar'); });
   $('#langDrawer').addEventListener('click', function () { applyLang(lang === 'ar' ? 'en' : 'ar'); });
 
+  /* ---------- branch picker search ---------- */
+  var bSearchEl = $('#bSearch');
+  if (bSearchEl) bSearchEl.addEventListener('input', function () { bQuery = bSearchEl.value; renderBranchSheet(); });
+
   /* ---------- sticky nav shadow ---------- */
   var nav = $('#navstrip');
   window.addEventListener('scroll', function () {
@@ -462,6 +649,6 @@
 
   /* ---------- boot ---------- */
   $$('[data-en]').forEach(function (el) { el.dataset.ar = el.textContent; });
-  loadCart();
-  renderOffers(); renderChips(); renderDish(); renderPanel(); renderBranches(); renderCities(); renderCart();
+  loadCart(); loadBranch();
+  renderBranch(); renderOffers(); renderChips(); renderDish(); renderPanel(); renderBranches(); renderCities(); renderCart();
 })();
