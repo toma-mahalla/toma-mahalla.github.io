@@ -303,3 +303,83 @@ html[dir="ltr"] .get svg{transform:scaleX(-1)}
   #delivery .d-list{gap:6px}
   #delivery .btn-lime,#delivery .btn-purple{height:40px;margin-top:10px}
 }
+
+/* ---------- menu dish panel ---------- */
+.dish{display:grid;grid-template-columns:118px minmax(0,1fr);gap:13px;margin-top:14px;padding:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 12px 24px rgba(43,11,48,.07)}
+.dish-media{position:relative;width:118px;height:118px;border-radius:14px;overflow:hidden;background:var(--purple-900)}
+.dish-media img{width:100%;height:100%;object-fit:cover}
+.dish-media.empty img{opacity:.9}
+.dish.swap .dish-media img{animation:dishIn .3s ease both}
+@keyframes dishIn{from{opacity:.35;transform:scale(1.07)}to{opacity:1;transform:none}}
+.dish-body{display:flex;flex-direction:column;min-width:0}
+.dish-cat{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.dish-name{margin-top:2px;font-size:16px;font-weight:800;color:var(--purple-900);line-height:1.25}
+.dish-name i{display:block;font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:#8B7A93;margin-top:3px}
+.dish-line{margin-top:6px;font-size:11px;line-height:1.6;color:var(--muted)}
+.dish-buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
+.dish-price{display:flex;align-items:baseline;gap:3px}
+.dish-price b{font-size:20px;font-weight:900;color:var(--purple-900);line-height:1}
+.dish-price i{font-style:normal;font-size:9.5px;font-weight:700;color:#9A85AE}
+.dish-add{height:30px;padding:0 16px;border-radius:999px;background:var(--lime);color:var(--ink);
+  font-size:11.5px;font-weight:800;transition:transform .12s,background .15s}
+.dish-add:hover{background:#9FD24F}
+.dish-add:active{transform:scale(.94)}
+
+/* tappable feedback everywhere */
+.mcell{background:none;padding:2px 0;border-radius:12px;transition:transform .12s}
+.mcell:active{transform:scale(.94)}
+.mrow{width:100%;text-align:inherit;transition:background .15s}
+.mrow:hover{background:rgba(143,198,66,.10)}
+.mrow.on{background:rgba(247,128,29,.10)}
+.mrow.on b{color:var(--orange);font-weight:800}
+.mrow:active{transform:scale(.985)}
+.chips button:active{transform:scale(.95)}
+.chips button:hover{border-color:var(--purple-600)}
+:where(.chips button,.mcell,.mrow,.dish-add,.get,.btn-lime,.btn-purple,.bcard,.d-card button):focus-visible{
+  outline:2px solid var(--orange);outline-offset:2px}
+
+@media (min-width:900px){
+  .dish{grid-template-columns:200px minmax(0,1fr);gap:22px;padding:14px;border-radius:24px;max-width:660px}
+  .dish-media{width:200px;height:200px;border-radius:18px}
+  .dish-name{font-size:22px}
+  .dish-name i{font-size:11px}
+  .dish-line{font-size:13.5px;max-width:52ch}
+  .dish-cat{font-size:11px}
+  .dish-price b{font-size:26px}
+  .dish-add{height:38px;font-size:13px;padding:0 22px}
+}
+
+/* ---------- category dish cards (photo per dish) ---------- */
+.dish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;padding:0 0 9px;text-align:start;transition:transform .12s,border-color .15s,box-shadow .15s}
+.dcard img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--purple-900)}
+.dcard .dph{display:block;width:100%;aspect-ratio:1/1;background:linear-gradient(160deg,#4A1B52,#2B0B30)}
+.dcard b{display:block;font-size:11.5px;font-weight:700;color:var(--purple-900);line-height:1.35;padding:8px 10px 0}
+.dcard .price{display:flex;align-items:baseline;gap:2px;padding:2px 10px 0}
+.dcard .price b{font-size:14px;font-weight:900;padding:0}
+.dcard .price i{font-style:normal;font-size:9px;font-weight:700;color:#8B7A93}
+.dcard:hover{border-color:#DCCBB4}
+.dcard.on{border-color:var(--orange);box-shadow:0 0 0 2px rgba(247,128,29,.30)}
+.dcard.on b{color:var(--orange)}
+.dcard:active{transform:scale(.97)}
+@media (min-width:600px){.dish-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media (min-width:900px){.dish-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .dcard b{font-size:13px}.dcard .price b{font-size:16px}}
+
+/* keep two-line headlines balanced (no orphan word) */
+.h2{text-wrap:balance}
+.sub{text-wrap:pretty}
+
+/* tablet: give the dish card a proper two-column shape instead of the phone stretch */
+@media (min-width:600px) and (max-width:899px){
+  .dish{grid-template-columns:170px minmax(0,1fr);gap:18px;padding:12px;border-radius:22px;max-width:660px}
+  .dish-media{width:170px;height:170px;border-radius:16px}
+  .dish-name{font-size:19px}
+  .dish-name i{font-size:10px}
+  .dish-line{font-size:12.5px}
+  .dish-price b{font-size:24px}
+}

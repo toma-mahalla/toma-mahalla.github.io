@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تومة — كشري على أصوله | فرع المحلة الكبرى</title>
-<meta name="description" content="تومة — كشري مصري على أصوله. منيو كامل بأسعار فرع المحلة الكبرى، توصيل واستلام، والطلب من 19397 أو من تطبيق تومة.">
+<meta name="description" content="تومة — كشري مصري على أصوله. منيو كامل من فرع المحلة الكبرى، توصيل واستلام، والطلب من 19397 أو من تطبيق تومة.">
 <link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css">
@@ -85,7 +85,7 @@
     <p class="eyebrow"><i></i><span data-en="Offers">العروض</span></p>
     <h2 class="h2" data-en="Today's offers">عروض النهارده</h2>
     <p class="sub" data-en="The saver menu: koshary plus something sweet or a Pepsi, for less than the usual price.">منيو التوفير — كشري + حاجة حلوة أو بيبسي، بسعر أقل من السعر العادي.</p>
-    <p class="chip-note"><b data-en="Mahalla El-Kubra prices">أسعار فرع المحلة الكبرى</b><span>·</span><span data-en="September 2026">سبتمبر ٢٠٢٦</span></p>
+    <p class="chip-note"><b data-en="Mahalla El-Kubra branch">فرع المحلة الكبرى</b></p>
     <div class="offer-list" id="offerList"></div>
   </div>
 </section>
@@ -94,10 +94,11 @@
 <section class="sec sec-menu" id="menu">
   <div class="wrap">
     <p class="eyebrow"><i></i><span data-en="Menu">المنيو</span></p>
-    <h2 class="h2" data-en="The full menu, at Mahalla prices">المنيو كامل، بأسعار المحلة</h2>
+    <h2 class="h2" data-en="The full menu, from the Mahalla El-Kubra branch">المنيو كامل، من فرع المحلة الكبرى</h2>
     <p class="sub" data-en="Everything is made in the branch to the same recipe: koshary, tawagen, fresh off the stove, and homemade desserts.">كل حاجة بتتحضّر في الفرع على نفس الوصفة — كشري، طواجن، على النار، وحلو ببلدي.</p>
     <p class="pill-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span data-en="Mahalla El-Kubra branch">فرع المحلة الكبرى</span></p>
     <div class="chips" id="menuChips"></div>
+    <article class="dish" id="dishPanel" aria-live="polite"></article>
     <div class="menu-panel" id="menuPanel"></div>
     <p class="foot-note" data-en="Prices are illustrative, updated September 2026, in Egyptian pounds. Prices vary by branch and by day, so confirm the price with the branch when you order.">الأسعار توضيحية، محدّثة سبتمبر ٢٠٢٦، وبالجنيه المصري. الأسعار بتختلف من فرع للفرع ومن يوم ليوم — أكّد السعر مع الفرع وقت الطلب.</p>
   </div>
@@ -153,14 +154,14 @@
           <div class="ap-head"><span data-en="Order">Order</span><b>⌂</b></div>
           <div class="ap-chips"><i class="on" data-en="Koshary">كشري</i><i data-en="Tawagen">طواجن</i><i data-en="Sweet">حلو</i></div>
           <div class="ap-grid">
-            <div class="ap-card"><img src="assets/food-1.jpg" alt=""><span data-en="Koshary Plus">كشري بلاس</span><b>40</b></div>
-            <div class="ap-card"><img src="assets/food-2.jpg" alt=""><span data-en="Toma Special">تومه اسبيشيال</span><b>35</b></div>
-            <div class="ap-card"><img src="assets/food-3.jpg" alt=""><span data-en="Chicken tajin">طاجن تشيكن</span><b>55</b></div>
-            <div class="ap-card"><img src="assets/food-2.jpg" alt=""><span data-en="Meat tajin">طاجن ميت</span><b>55</b></div>
-            <div class="ap-card"><img src="assets/food-1.jpg" alt=""><span data-en="Duo">دويتو</span><b>100</b></div>
-            <div class="ap-card"><img src="assets/food-3.jpg" alt=""><span data-en="Rice pudding">أرز باللبن</span><b>20</b></div>
-            <div class="ap-card"><img src="assets/food-2.jpg" alt=""><span data-en="Shawarma fattah">فتة شاورما</span><b>55</b></div>
-            <div class="ap-card"><img src="assets/food-1.jpg" alt=""><span data-en="Toma Triple">تومه تريبل</span><b>45</b></div>
+            <div class="ap-card"><img src="assets/dish-koshary.jpg" alt=""><span data-en="Koshary Plus">كشري بلاس</span><b>40</b></div>
+            <div class="ap-card"><img src="assets/dish-koshary.jpg" alt=""><span data-en="Toma Special">تومه اسبيشيال</span><b>35</b></div>
+            <div class="ap-card"><img src="assets/dish-tawagen-chicken.jpg" alt=""><span data-en="Chicken tajin">طاجن تشيكن</span><b>55</b></div>
+            <div class="ap-card"><img src="assets/dish-tawagen-meat.jpg" alt=""><span data-en="Meat tajin">طاجن ميت</span><b>55</b></div>
+            <div class="ap-card"><img src="assets/dish-saver-duo.jpg" alt=""><span data-en="Duo">دويتو</span><b>100</b></div>
+            <div class="ap-card"><img src="assets/dish-sweet-ricepudding.jpg" alt=""><span data-en="Rice pudding">أرز باللبن</span><b>20</b></div>
+            <div class="ap-card"><img src="assets/dish-fattah.jpg" alt=""><span data-en="Shawarma fattah">فتة شاورما</span><b>55</b></div>
+            <div class="ap-card"><img src="assets/dish-koshary.jpg" alt=""><span data-en="Toma Triple">تومه تريبل</span><b>45</b></div>
           </div>
           <div class="ap-tabs"><i></i><i></i><i></i><i></i></div>
         </div>
