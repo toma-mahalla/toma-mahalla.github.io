@@ -63,9 +63,15 @@
       <li><a href="#branches" data-en="Branches">الفروع</a></li>
       <li><a href="#story" data-en="Our story">حكايتنا</a></li>
     </ul>
-    <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-acts">
+      <button class="cartbtn" id="cartBtn" type="button" aria-label="السلة" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.55L21 8H7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="18" cy="20" r="1.4" fill="currentColor"/></svg>
+        <span class="cart-n" id="cartN" hidden>0</span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -154,14 +160,14 @@
           <div class="ap-head"><span data-en="Order">Order</span><b>⌂</b></div>
           <div class="ap-chips"><i class="on" data-en="Koshary">كشري</i><i data-en="Tawagen">طواجن</i><i data-en="Sweet">حلو</i></div>
           <div class="ap-grid">
-            <div class="ap-card"><img src="assets/dish-koshary.jpg" alt=""><span data-en="Koshary Plus">كشري بلاس</span><b>40</b></div>
-            <div class="ap-card"><img src="assets/dish-koshary.jpg" alt=""><span data-en="Toma Special">تومه اسبيشيال</span><b>35</b></div>
+            <div class="ap-card"><img src="assets/dish-koshary-40.jpg" alt=""><span data-en="Koshary Plus">كشري بلاس</span><b>40</b></div>
+            <div class="ap-card"><img src="assets/dish-koshary-35.jpg" alt=""><span data-en="Toma Special">تومه اسبيشيال</span><b>35</b></div>
             <div class="ap-card"><img src="assets/dish-tawagen-chicken.jpg" alt=""><span data-en="Chicken tajin">طاجن تشيكن</span><b>55</b></div>
             <div class="ap-card"><img src="assets/dish-tawagen-meat.jpg" alt=""><span data-en="Meat tajin">طاجن ميت</span><b>55</b></div>
             <div class="ap-card"><img src="assets/dish-saver-duo.jpg" alt=""><span data-en="Duo">دويتو</span><b>100</b></div>
             <div class="ap-card"><img src="assets/dish-sweet-ricepudding.jpg" alt=""><span data-en="Rice pudding">أرز باللبن</span><b>20</b></div>
             <div class="ap-card"><img src="assets/dish-fattah.jpg" alt=""><span data-en="Shawarma fattah">فتة شاورما</span><b>55</b></div>
-            <div class="ap-card"><img src="assets/dish-koshary.jpg" alt=""><span data-en="Toma Triple">تومه تريبل</span><b>45</b></div>
+            <div class="ap-card"><img src="assets/dish-koshary-45.jpg" alt=""><span data-en="Toma Triple">تومه تريبل</span><b>45</b></div>
           </div>
           <div class="ap-tabs"><i></i><i></i><i></i><i></i></div>
         </div>
@@ -302,12 +308,24 @@
 <div class="sheet" id="sheet" aria-hidden="true">
   <div class="sheet-grab"></div>
   <h3 data-en="Order from TOMA">اطلب من تومة</h3>
-  <p data-en="Ordering runs through the app or the hotline. No online checkout on this page.">الطلب من التطبيق أو من الخط الساخن — مفيش دفع أونلاين على الصفحة دي.</p>
+  <p data-en="Prefer not to use the cart? Order in the app or on the hotline. There is no online payment on this page.">لو مش عايز تستخدم السلة: اطلب من التطبيق أو من الخط الساخن — مفيش دفع أونلاين على الصفحة دي.</p>
   <a class="sheet-row" href="https://play.google.com/store/apps/details?id=com.appssquare.toma" target="_blank" rel="noopener"><b>Google Play</b><span data-en="Android app">تطبيق أندرويد</span></a>
   <a class="sheet-row" href="https://apps.apple.com/app/toma-egypt/id6771803787" target="_blank" rel="noopener"><b>App Store</b><span data-en="iPhone app">تطبيق آيفون</span></a>
   <a class="sheet-row" href="tel:19397"><b>19397</b><span data-en="Call the hotline">كلم الخط الساخن</span></a>
   <button class="sheet-x" id="sheetX" type="button" data-en="Close">إغلاق</button>
 </div>
+
+<!-- ============ CART ============ -->
+<div class="cart-scrim" id="cartScrim" hidden></div>
+<aside class="cart" id="cart" aria-hidden="true" aria-label="السلة" role="dialog">
+  <div class="cart-head">
+    <h3><span data-en="Your cart">السلة</span><b id="cartCountTop"></b></h3>
+    <button class="drawer-x" id="cartX" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="app.js"></script>
 </body>

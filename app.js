@@ -18,19 +18,19 @@
     ],
     menu: {
       koshary: { type: 'circles', items: [
-        { ar: 'ميني تومه', en: 'Mini Toma', p: 18, img: 'assets/dish-koshary.jpg',
+        { ar: 'ميني تومه', en: 'Mini Toma', p: 18, img: 'assets/dish-koshary-18.jpg',
           l: { ar: 'طبق صغير، وجبة خفيفة.', en: 'A small bowl for a light bite.' } },
-        { ar: 'تومه', en: 'Toma', p: 25, img: 'assets/dish-koshary.jpg',
+        { ar: 'تومه', en: 'Toma', p: 25, img: 'assets/dish-koshary-25.jpg',
           l: { ar: 'الحجم الأساسي — عدس وأرز ومكرونة وصلصة.', en: 'The standard bowl: lentils, rice, pasta and sauce.' } },
-        { ar: 'تومه اسبيشيال', en: 'Toma Special', p: 35, img: 'assets/dish-koshary.jpg',
+        { ar: 'تومه اسبيشيال', en: 'Toma Special', p: 35, img: 'assets/dish-koshary-35.jpg',
           l: { ar: 'زيادة كشري وزيادة تقلية.', en: 'More koshary, more fried onions.' } },
-        { ar: 'تومه بلاس', en: 'Toma Plus', p: 40, img: 'assets/dish-koshary.jpg',
+        { ar: 'تومه بلاس', en: 'Toma Plus', p: 40, img: 'assets/dish-koshary-40.jpg',
           l: { ar: 'الطلب الأشهر — كشري أكتر ومكونات زيادة.', en: 'The favourite: more koshary and more toppings.' } },
-        { ar: 'تومه تريبل', en: 'Toma Triple', p: 45, img: 'assets/dish-koshary.jpg',
+        { ar: 'تومه تريبل', en: 'Toma Triple', p: 45, img: 'assets/dish-koshary-45.jpg',
           l: { ar: 'لمين بياكل بجد.', en: 'For a proper appetite.' } },
-        { ar: 'تومه كواترو', en: 'Toma Quattro', p: 60, img: 'assets/dish-koshary.jpg',
+        { ar: 'تومه كواترو', en: 'Toma Quattro', p: 60, img: 'assets/dish-koshary-60.jpg',
           l: { ar: 'يكفي اتنين.', en: 'Enough for two.' } },
-        { ar: 'تومه جراند', en: 'Toma Grand', p: 65, img: 'assets/dish-koshary.jpg',
+        { ar: 'تومه جراند', en: 'Toma Grand', p: 65, img: 'assets/dish-koshary-65.jpg',
           l: { ar: 'أكبر طبق عندنا — للمشاركة.', en: 'The biggest bowl, made for sharing.' } }
       ] },
       tawagen: { type: 'rows', items: [
@@ -112,6 +112,12 @@
     ]
   };
 
+  /* ---------- WhatsApp checkout ---------- */
+  /* The restaurant's WhatsApp number, international format, digits only (no +, no 00).
+     Swap this single value when the real number is confirmed; everything else reads from it. */
+  var WA_NUMBER = '201000000000'; /* PLACEHOLDER */
+  var CART_KEY = 'toma_cart_v1';
+
   var lang = 'ar';
   var cat = 'koshary';
   var dish = 0;
@@ -122,15 +128,15 @@
   /* ---------- renderers ---------- */
   function renderOffers() {
     var host = $('#offerList'); if (!host) return;
-    host.innerHTML = DATA.offers.map(function (o) {
+    host.innerHTML = DATA.offers.map(function (o, i) {
       return '<article class="offer">' +
         '<img class="thumb" src="' + o.img + '" alt="">' +
         '<h4>' + T(o.t) + '</h4>' +
         '<p>' + T(o.d) + '</p>' +
         '<div class="rule"></div>' +
         '<div class="row"><span class="price"><b>' + o.p + '</b><i>' + (lang === 'ar' ? 'ج' : 'EGP') + '</i></span>' +
-        '<button class="get" type="button" data-order>' + (lang === 'ar' ? 'اطلب' : 'Order') +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '<button class="get" type="button" data-add="savers:' + i + '">' + (lang === 'ar' ? 'أضف للسلة' : 'Add to cart') +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' +
         '</button></div></article>';
     }).join('');
   }
@@ -147,15 +153,23 @@
     var m = DATA.menu[cat];
     if (m.type === 'circles') {
       host.innerHTML = '<div class="menu-circles">' + m.items.map(function (it, i) {
-        return '<button type="button" class="mcell' + (i === dish ? ' on' : '') + '" data-dish="' + i + '">' +
-          '<span class="mcircle">' + it.p + '</span><span>' + T(it) + '</span></button>';
+        return '<div class="mcell' + (i === dish ? ' on' : '') + '">' +
+          '<button type="button" class="mcell-pick" data-dish="' + i + '">' +
+            '<span class="mcircle">' + it.p + '</span><span class="mname">' + T(it) + '</span>' +
+          '</button>' +
+          '<button type="button" class="mcell-add" data-add="' + cat + ':' + i + '">' + (lang === 'ar' ? 'أضف' : 'Add') + '</button>' +
+        '</div>';
       }).join('') + '</div>';
     } else {
       host.innerHTML = '<div class="dish-grid">' + m.items.map(function (it, i) {
-        return '<button type="button" class="dcard' + (i === dish ? ' on' : '') + '" data-dish="' + i + '">' +
-          (it.img ? '<img src="' + it.img + '" alt="" loading="lazy">' : '<span class="dph"></span>') +
-          '<b>' + T(it) + '</b>' +
-          '<span class="price"><b>' + it.p + '</b><i>' + (lang === 'ar' ? 'ج' : 'EGP') + '</i></span></button>';
+        return '<div class="dcard' + (i === dish ? ' on' : '') + '">' +
+          '<button type="button" class="dcard-pick" data-dish="' + i + '">' +
+            (it.img ? '<img src="' + it.img + '" alt="" loading="lazy">' : '<span class="dph"></span>') +
+            '<b>' + T(it) + '</b>' +
+            '<span class="price"><b>' + it.p + '</b><i>' + (lang === 'ar' ? 'ج' : 'EGP') + '</i></span>' +
+          '</button>' +
+          '<button type="button" class="dcard-add" data-add="' + cat + ':' + i + '">' + (lang === 'ar' ? 'أضف للسلة' : 'Add to cart') + '</button>' +
+        '</div>';
       }).join('') + '</div>';
     }
   }
@@ -181,7 +195,7 @@
         '<p class="dish-line">' + (it.l ? T(it.l) : '') + '</p>' +
         '<div class="dish-buy">' +
           '<span class="dish-price"><b>' + it.p + '</b><i>' + (lang === 'ar' ? 'ج' : 'EGP') + '</i></span>' +
-          '<button class="dish-add" type="button" data-order>' + (lang === 'ar' ? 'اطلب' : 'Order') + '</button>' +
+          '<button class="dish-add" type="button" data-add="' + cat + ':' + dish + '">' + (lang === 'ar' ? 'أضف للسلة' : 'Add to cart') + '</button>' +
         '</div>' +
       '</div>';
     host.classList.remove('swap');
@@ -205,6 +219,133 @@
     }).join('');
   }
 
+
+  /* ---------- cart ---------- */
+  var cart = [];
+
+  function loadCart() {
+    try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) { cart = []; }
+    if (!Array.isArray(cart)) cart = [];
+    cart = cart.filter(function (l) { return l && l.k && l.q > 0 && typeof l.p === 'number'; });
+  }
+  function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+  function cartQty() { return cart.reduce(function (n, l) { return n + l.q; }, 0); }
+  function cartTotal() { return cart.reduce(function (n, l) { return n + l.q * l.p; }, 0); }
+  function findLine(k) { return cart.filter(function (l) { return l.k === k; })[0]; }
+
+  function itemByKey(k) {
+    var parts = String(k).split(':'), c = parts[0], i = parseInt(parts[1], 10);
+    var m = DATA.menu[c];
+    if (!m || !m.items || !m.items[i]) return null;
+    var it = m.items[i];
+    return { k: k, ar: it.ar, en: it.en, p: it.p, img: it.img || '' };
+  }
+
+  function addToCart(k) {
+    var it = itemByKey(k); if (!it) return;
+    var line = findLine(k);
+    if (line) { line.q += 1; } else { it.q = 1; cart.push(it); }
+    saveCart(); renderCart();
+    toast(lang === 'ar' ? 'اتضاف للسلة ✓' : 'Added to cart ✓');
+    bump();
+  }
+
+  function setQty(k, q) {
+    cart.forEach(function (l) { if (l.k === k) l.q = q; });
+    cart = cart.filter(function (l) { return l.q > 0; });
+    saveCart(); renderCart();
+  }
+
+  function money(n) { return lang === 'ar' ? n + ' ج.م' : n + ' EGP'; }
+
+  function waMessage() {
+    var lines = cart.map(function (l) { return l.q + ' x ' + l.ar + ' - ' + (l.q * l.p) + ' ج.م'; });
+    return 'أوردر من موقع تومة — فرع المحلة الكبرى\n\n' +
+      lines.join('\n') +
+      '\n\nالإجمالي: ' + cartTotal() + ' ج.م\n\n' +
+      'اكتب بياناتك قبل ما تبعت الرسالة:\nالاسم: \nرقم التواصل: \nالعنوان: ';
+  }
+  function waHref() { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waMessage()); }
+
+  function renderCart() {
+    var n = cartQty();
+    var badge = $('#cartN'), btn = $('#cartBtn'), top = $('#cartCountTop');
+    if (badge) { badge.textContent = n; badge.hidden = n === 0; }
+    if (btn) btn.setAttribute('aria-label', (lang === 'ar' ? 'السلة' : 'Cart') + ' (' + n + ')');
+    if (top) top.textContent = n ? '(' + n + ')' : '';
+
+    var body = $('#cartBody'), foot = $('#cartFoot');
+    if (!body || !foot) return;
+
+    if (!cart.length) {
+      body.innerHTML = '<div class="cart-empty">' +
+        '<b>' + (lang === 'ar' ? 'السلة فاضية' : 'Your cart is empty') + '</b>' +
+        '<p>' + (lang === 'ar' ? 'اختار من المنيو واضغط «أضف للسلة» تحت أي طبق.' : 'Pick something from the menu and tap “Add to cart”.') + '</p>' +
+        '<button type="button" class="cart-browse" data-browse>' + (lang === 'ar' ? 'تصفح المنيو' : 'Browse the menu') + '</button>' +
+        '</div>';
+      foot.innerHTML = '';
+      return;
+    }
+
+    body.innerHTML = cart.map(function (l) {
+      var nm = lang === 'ar' ? l.ar : (l.en || l.ar);
+      return '<div class="cl">' +
+        (l.img ? '<img class="cl-img" src="' + l.img + '" alt="">' : '<span class="cl-img cl-ph"></span>') +
+        '<div class="cl-main">' +
+          '<b class="cl-name">' + nm + '</b>' +
+          '<span class="cl-unit">' + money(l.p) + '</span>' +
+          '<div class="cl-q">' +
+            '<button type="button" data-dec="' + l.k + '" aria-label="−">−</button>' +
+            '<b>' + l.q + '</b>' +
+            '<button type="button" data-inc="' + l.k + '" aria-label="+">+</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cl-side"><b class="cl-tot">' + (l.q * l.p) + '</b>' +
+          '<button type="button" class="cl-x" data-del="' + l.k + '" aria-label="' + (lang === 'ar' ? 'شيل' : 'Remove') + '">✕</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    foot.innerHTML =
+      '<div class="cart-tot"><span>' + (lang === 'ar' ? 'الإجمالي' : 'Total') + '</span>' +
+        '<b>' + cartTotal() + '<i>' + (lang === 'ar' ? 'ج.م' : 'EGP') + '</i></b></div>' +
+      '<a class="cart-checkout" id="cartCheckout" href="' + waHref() + '" target="_blank" rel="noopener">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 7.6c-.3 0-.7.1-.9.5-.3.4-.9 1-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.7 2.8 4.2 3.8 1.9.8 2.3.7 2.8.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.5-.3l-1.5-.7c-.2-.1-.4 0-.5.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.2-.5-2.1-1.3-.8-.7-1.3-1.5-1.4-1.8-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5l-.7-1.6c-.2-.4-.4-.4-.6-.4z" fill="currentColor"/></svg>' +
+        '<span>' + (lang === 'ar' ? 'اطلب' : 'Order') + '</span></a>' +
+      '<p class="cart-hint">' + (lang === 'ar' ? 'هيفتح واتساب برسالة فيها الأوردر كله جاهزة.' : 'Opens WhatsApp with the whole order written out.') + '</p>' +
+      '<button type="button" class="cart-alt" data-order-sheet>' + (lang === 'ar' ? 'أو اطلب من التطبيق أو على 19397' : 'Or order in the app / on 19397') + '</button>';
+  }
+
+  var cartEl = $('#cart'), cartScrim = $('#cartScrim');
+  function openCart() {
+    if (!cartEl) return;
+    renderCart();
+    cartEl.classList.add('open'); cartEl.setAttribute('aria-hidden', 'false');
+    if (cartScrim) cartScrim.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeCart() {
+    if (!cartEl) return;
+    cartEl.classList.remove('open'); cartEl.setAttribute('aria-hidden', 'true');
+    if (cartScrim) cartScrim.hidden = true;
+    document.body.style.overflow = '';
+  }
+  if (cartScrim) cartScrim.addEventListener('click', closeCart);
+  var cartX = $('#cartX'); if (cartX) cartX.addEventListener('click', closeCart);
+
+  var toastT = null;
+  function toast(msg) {
+    var t = $('#toast'); if (!t) return;
+    if (cartEl && cartEl.classList.contains('open')) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.classList.remove('on'); }, 1700);
+  }
+  function bump() {
+    var btn = $('#cartBtn'); if (!btn) return;
+    btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
+  }
+
   /* ---------- language ---------- */
   function applyLang(next) {
     lang = next;
@@ -218,7 +359,7 @@
     var top = $('#langTop'); if (top) top.textContent = lang === 'ar' ? 'EN' : 'AR';
     var dr = $('#langDrawer span');
     if (dr) { dr.textContent = lang === 'ar' ? 'English' : 'العربية'; }
-    renderOffers(); renderChips(); renderDish(); renderPanel(); renderBranches(); renderCities();
+    renderOffers(); renderChips(); renderDish(); renderPanel(); renderBranches(); renderCities(); renderCart();
     if (confirmText) showConfirm(confirmText);
   }
 
@@ -252,7 +393,7 @@
   sheetScrim.addEventListener('click', closeSheet);
   $('#sheetX').addEventListener('click', closeSheet);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeSheet(); closeDrawer(); }
+    if (e.key === 'Escape') { closeSheet(); closeDrawer(); closeCart(); }
   });
 
   /* ---------- delivery / pickup ---------- */
@@ -274,7 +415,31 @@
   /* ---------- delegated clicks ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
-    if (t.closest('[data-order]')) { e.preventDefault(); openSheet(); return; }
+    var add = t.closest('[data-add]');
+    if (add) { e.preventDefault(); addToCart(add.dataset.add); return; }
+    var inc = t.closest('[data-inc]');
+    if (inc) { var li = findLine(inc.dataset.inc); if (li) setQty(li.k, li.q + 1); return; }
+    var dec = t.closest('[data-dec]');
+    if (dec) { var ld = findLine(dec.dataset.dec); if (ld) setQty(ld.k, ld.q - 1); return; }
+    var del = t.closest('[data-del]');
+    if (del) { setQty(del.dataset.del, 0); return; }
+    if (t.closest('[data-browse]')) {
+      closeCart();
+      var menuEl = $('#menu');
+      if (menuEl) menuEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (t.closest('[data-order-sheet]')) { e.preventDefault(); openSheet(); return; }
+    if (t.closest('#cartBtn')) { openCart(); return; }
+    if (t.closest('[data-order]')) {
+      e.preventDefault();
+      if (cartQty()) { openCart(); }
+      else {
+        var mEl = $('#menu');
+        if (mEl) mEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
     var mode = t.closest('[data-mode]');
     if (mode) { showConfirm(mode.dataset.mode); return; }
     var d = t.closest('[data-dish]');
@@ -294,5 +459,6 @@
 
   /* ---------- boot ---------- */
   $$('[data-en]').forEach(function (el) { el.dataset.ar = el.textContent; });
-  renderOffers(); renderChips(); renderDish(); renderPanel(); renderBranches(); renderCities();
+  loadCart();
+  renderOffers(); renderChips(); renderDish(); renderPanel(); renderBranches(); renderCities(); renderCart();
 })();
