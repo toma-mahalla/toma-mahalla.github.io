@@ -112,10 +112,11 @@
     ]
   };
 
-  /* ---------- WhatsApp checkout ---------- */
-  /* The restaurant's WhatsApp number, international format, digits only (no +, no 00).
-     Swap this single value when the real number is confirmed; everything else reads from it. */
-  var WA_NUMBER = '201000000000'; /* PLACEHOLDER */
+  /* ---------- restaurant contact ---------- */
+  /* The restaurant's number as customers write it. The WhatsApp checkout link is derived from it,
+     so this is the only place the number lives. Change it here only. */
+  var PHONE_LOCAL = '01098709645';
+  var WA_NUMBER = '20' + PHONE_LOCAL.replace(/^0/, ''); /* international, digits only */
   var CART_KEY = 'toma_cart_v1';
 
   var lang = 'ar';

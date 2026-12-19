@@ -469,3 +469,61 @@ html[dir="ltr"] .get svg{transform:scaleX(-1)}
   .dcard-add{height:32px;font-size:12px}
   .mcell-add{height:26px;font-size:11px}
 }
+
+/* ================= MENU SCALE-UP ================= */
+/* phone first, then tablet and laptop. Sizes stay in proportion so the page doesn't turn into a poster. */
+.chips{margin-top:18px;gap:9px}
+.chips button{padding:10px 18px;font-size:13.5px}
+.dish{grid-template-columns:130px minmax(0,1fr);gap:14px;padding:12px;border-radius:22px;margin-top:16px}
+.dish-media{width:130px;height:130px;border-radius:16px}
+.dish-cat{font-size:10.5px}
+.dish-name{font-size:18px;line-height:1.3}
+.dish-name i{font-size:10.5px;margin-top:4px}
+.dish-line{font-size:12.5px;line-height:1.65;margin-top:7px}
+.dish-buy{padding-top:10px;gap:10px}
+.dish-price b{font-size:25px}
+.dish-price i{font-size:11px}
+.dish-add{height:36px;padding:0 20px;font-size:13px}
+.menu-panel{margin-top:18px;padding:20px 12px 16px;border-radius:24px}
+.menu-circles{gap:16px 6px}
+.mcircle{width:54px;height:54px;font-size:17px}
+.mcell span{font-size:11.5px}
+.mcell-add{height:26px;padding:0 13px;font-size:11px}
+.dish-grid{gap:13px}
+.dcard b{font-size:13.5px;padding:9px 11px 0;line-height:1.4}
+.dcard .price{padding:3px 11px 0}
+.dcard .price b{font-size:18px}
+.dcard .price i{font-size:10px}
+.dcard-add{height:32px;margin:9px 11px 0;font-size:12px}
+
+@media (min-width:600px){
+  .dish-grid{gap:15px}
+  .dish{grid-template-columns:170px minmax(0,1fr);gap:18px;padding:14px}
+  .dish-media{width:170px;height:170px}
+  .dish-name{font-size:20px}
+  .dish-line{font-size:13.5px}
+  .dish-price b{font-size:27px}
+  .dcard b{font-size:14.5px}
+  .dcard .price b{font-size:19px}
+  .mcircle{width:58px;height:58px;font-size:18px}
+  .mcell span{font-size:12px}
+}
+@media (min-width:900px){
+  .chips button{font-size:14px;padding:11px 20px}
+  .dish{grid-template-columns:220px minmax(0,1fr);gap:24px;padding:16px;max-width:780px}
+  .dish-media{width:220px;height:220px}
+  .dish-cat{font-size:11.5px}
+  .dish-name{font-size:24px}
+  .dish-name i{font-size:12px}
+  .dish-line{font-size:14.5px;max-width:54ch}
+  .dish-price b{font-size:30px}
+  .dish-price i{font-size:12px}
+  .dish-add{height:42px;padding:0 26px;font-size:14px}
+  .dish-grid{gap:16px}
+  .dcard b{font-size:15px}
+  .dcard .price b{font-size:19px}
+  .dcard-add{height:36px;font-size:13px}
+  .mcircle{width:62px;height:62px;font-size:19px}
+  .mcell span{font-size:12.5px}
+  .mcell-add{height:28px;font-size:12px}
+}
